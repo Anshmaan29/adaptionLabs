@@ -1,0 +1,31 @@
+# Kisko? Can one word change who gets the parcel?
+
+- **“Guard ko mat dena, receptionist ko dena.”** → Receptionist
+- **“Guard ko dena, receptionist ko mat dena.”** → Guard
+
+Kisko is a research prototype for interpreting short Hinglish parcel handoff instructions. It returns the intended recipient, asks for clarification, or shows an explicit request to wait. It checks the result again with the names reversed on the rider’s screen. If the two decisions disagree, it asks for clarification. A hold from either pass sends the rider to review.
+
+The benchmark measures two different behaviors. Changing the instruction should change the decision. Changing the order of the names on screen should preserve the decision.
+
+## Try the benchmark
+
+Open [the judge notebook](Kisko.ipynb) next to this README. It displays the stored evaluation and lets you inspect both predictions for any pair. With model files loaded, it can run a new chat. Python 3.11 was used in development.
+
+```sh
+python3 check.py
+python3 -m pip install -r requirements.txt
+python3 evaluate.py --pairs data/core-pairs.tsv data/extended-pairs.tsv --base /path/to/base
+python3 evaluate.py --pairs data/core-pairs.tsv data/extended-pairs.tsv --base /path/to/base --adapter /path/to/adapter
+```
+
+Pass `--candidate /path/to/merged` if evaluating a full checkpoint. Use `--output` to preserve the checked-in results. The original checkpoint was [Qwen3.5‑0.8B at revision 2fc0636](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17). It contains a vision backbone, but Kisko uses text only.
+
+## Data and reproducibility
+
+- **Training** uses 1,262 unique synthetic instruction rows from 40 authored constructions. Role substitution and both menu orders produce variants. Exact input deduplication removed 18 rows. The labels are A 320, B 320, H 308 and Q 314. `build_data.py` recreates the dataset and source manifest.
+- **Testing** uses 80 separately written contrast pairs, or 160 conversations. Each pair changes the correct decision. There are 40 messages per label. The development set has 10 separate conversations and is excluded from the reported test. The challenge fixtures in the opening are separate examples.
+- **Measures** include exact pair accuracy, per-message accuracy, wrong suggestions, useful coverage, label recall and sensitivity to recipient order. A pair counts only when both conversations are answered correctly. The raw predictions in `evidence/` allow independent scoring.
+- **Limitations** include simulated conversations, two pre-specified recipients and Romanized Hindi mixed with English. There is no field validation. The model cannot verify identities, establish customer consent, recognize all regional phrasing or replace carrier policy. Consistent outputs can still identify the wrong person.
+- **Related work** includes [HingBERT](https://arxiv.org/abs/2204.08398) for Hindi-English NLP and [CheckList](https://aclanthology.org/2020.acl-main.442/) for behavioral tests. Kisko's dataset and code were created for the challenge with AI assistance.
+
+See [measured results](evidence/RESULTS.md) and [Adaption notes](evidence/adaption.md).

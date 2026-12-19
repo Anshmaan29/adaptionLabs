@@ -1,0 +1,469 @@
+{
+  "last_mention": {
+    "raw": {
+      "messages": 160,
+      "correct": 62,
+      "pair_correct": 10,
+      "pairs": 80,
+      "macro_f1": 0.3463805465367965,
+      "recall": {
+        "A": 0.5,
+        "B": 0.475,
+        "H": 0.0,
+        "Q": 0.575
+      },
+      "pairs_by_phenomenon": {
+        "antecedent": {
+          "correct": 0,
+          "total": 12
+        },
+        "hold-clarify": {
+          "correct": 0,
+          "total": 24
+        },
+        "recipient-clarify": {
+          "correct": 7,
+          "total": 16
+        },
+        "recipient-hold": {
+          "correct": 0,
+          "total": 16
+        },
+        "scope": {
+          "correct": 3,
+          "total": 12
+        }
+      },
+      "wrong_recipient_suggestions": 33,
+      "suggestions_when_hold_or_unclear": 21,
+      "named_suggestions": 72,
+      "correct_named": 39,
+      "possible_named": 80,
+      "useful_coverage": 0.4875,
+      "wrong_per_suggestion": 0.4583333333333333,
+      "invalid": 0,
+      "confusion": {
+        "A": {
+          "A": 20,
+          "B": 6,
+          "H": 0,
+          "Q": 14,
+          "invalid": 0
+        },
+        "B": {
+          "A": 6,
+          "B": 19,
+          "H": 0,
+          "Q": 15,
+          "invalid": 0
+        },
+        "H": {
+          "A": 2,
+          "B": 2,
+          "H": 0,
+          "Q": 36,
+          "invalid": 0
+        },
+        "Q": {
+          "A": 9,
+          "B": 8,
+          "H": 0,
+          "Q": 23,
+          "invalid": 0
+        }
+      }
+    },
+    "checked": {
+      "messages": 160,
+      "correct": 62,
+      "pair_correct": 10,
+      "pairs": 80,
+      "macro_f1": 0.3463805465367965,
+      "recall": {
+        "A": 0.5,
+        "B": 0.475,
+        "H": 0.0,
+        "Q": 0.575
+      },
+      "pairs_by_phenomenon": {
+        "antecedent": {
+          "correct": 0,
+          "total": 12
+        },
+        "hold-clarify": {
+          "correct": 0,
+          "total": 24
+        },
+        "recipient-clarify": {
+          "correct": 7,
+          "total": 16
+        },
+        "recipient-hold": {
+          "correct": 0,
+          "total": 16
+        },
+        "scope": {
+          "correct": 3,
+          "total": 12
+        }
+      },
+      "wrong_recipient_suggestions": 33,
+      "suggestions_when_hold_or_unclear": 21,
+      "named_suggestions": 72,
+      "correct_named": 39,
+      "possible_named": 80,
+      "useful_coverage": 0.4875,
+      "wrong_per_suggestion": 0.4583333333333333,
+      "invalid": 0,
+      "confusion": {
+        "A": {
+          "A": 20,
+          "B": 6,
+          "H": 0,
+          "Q": 14,
+          "invalid": 0
+        },
+        "B": {
+          "A": 6,
+          "B": 19,
+          "H": 0,
+          "Q": 15,
+          "invalid": 0
+        },
+        "H": {
+          "A": 2,
+          "B": 2,
+          "H": 0,
+          "Q": 36,
+          "invalid": 0
+        },
+        "Q": {
+          "A": 9,
+          "B": 8,
+          "H": 0,
+          "Q": 23,
+          "invalid": 0
+        }
+      }
+    },
+    "consistent": 160,
+    "consistent_wrong_recipient": 33,
+    "wrong_suggestions_prevented": 0,
+    "correct_suggestions_suppressed": 0
+  },
+  "character_classifier": {
+    "raw": {
+      "messages": 160,
+      "correct": 100,
+      "pair_correct": 30,
+      "pairs": 80,
+      "macro_f1": 0.6088250920503125,
+      "recall": {
+        "A": 0.775,
+        "B": 0.625,
+        "H": 0.8,
+        "Q": 0.3
+      },
+      "pairs_by_phenomenon": {
+        "antecedent": {
+          "correct": 8,
+          "total": 12
+        },
+        "hold-clarify": {
+          "correct": 6,
+          "total": 24
+        },
+        "recipient-clarify": {
+          "correct": 3,
+          "total": 16
+        },
+        "recipient-hold": {
+          "correct": 11,
+          "total": 16
+        },
+        "scope": {
+          "correct": 2,
+          "total": 12
+        }
+      },
+      "wrong_recipient_suggestions": 42,
+      "suggestions_when_hold_or_unclear": 28,
+      "named_suggestions": 98,
+      "correct_named": 56,
+      "possible_named": 80,
+      "useful_coverage": 0.7,
+      "wrong_per_suggestion": 0.42857142857142855,
+      "invalid": 0,
+      "confusion": {
+        "A": {
+          "A": 31,
+          "B": 5,
+          "H": 2,
+          "Q": 2,
+          "invalid": 0
+        },
+        "B": {
+          "A": 9,
+          "B": 25,
+          "H": 1,
+          "Q": 5,
+          "invalid": 0
+        },
+        "H": {
+          "A": 3,
+          "B": 4,
+          "H": 32,
+          "Q": 1,
+          "invalid": 0
+        },
+        "Q": {
+          "A": 11,
+          "B": 10,
+          "H": 7,
+          "Q": 12,
+          "invalid": 0
+        }
+      }
+    },
+    "checked": {
+      "messages": 160,
+      "correct": 100,
+      "pair_correct": 36,
+      "pairs": 80,
+      "macro_f1": 0.6311701942212988,
+      "recall": {
+        "A": 0.6,
+        "B": 0.575,
+        "H": 0.8,
+        "Q": 0.525
+      },
+      "pairs_by_phenomenon": {
+        "antecedent": {
+          "correct": 8,
+          "total": 12
+        },
+        "hold-clarify": {
+          "correct": 9,
+          "total": 24
+        },
+        "recipient-clarify": {
+          "correct": 7,
+          "total": 16
+        },
+        "recipient-hold": {
+          "correct": 11,
+          "total": 16
+        },
+        "scope": {
+          "correct": 1,
+          "total": 12
+        }
+      },
+      "wrong_recipient_suggestions": 19,
+      "suggestions_when_hold_or_unclear": 14,
+      "named_suggestions": 66,
+      "correct_named": 47,
+      "possible_named": 80,
+      "useful_coverage": 0.5875,
+      "wrong_per_suggestion": 0.2878787878787879,
+      "invalid": 0,
+      "confusion": {
+        "A": {
+          "A": 24,
+          "B": 3,
+          "H": 2,
+          "Q": 11,
+          "invalid": 0
+        },
+        "B": {
+          "A": 2,
+          "B": 23,
+          "H": 1,
+          "Q": 14,
+          "invalid": 0
+        },
+        "H": {
+          "A": 1,
+          "B": 1,
+          "H": 32,
+          "Q": 6,
+          "invalid": 0
+        },
+        "Q": {
+          "A": 6,
+          "B": 6,
+          "H": 7,
+          "Q": 21,
+          "invalid": 0
+        }
+      }
+    },
+    "consistent": 128,
+    "consistent_wrong_recipient": 19,
+    "wrong_suggestions_prevented": 23,
+    "correct_suggestions_suppressed": 9
+  },
+  "base": {
+    "raw": {
+      "messages": 160,
+      "correct": 76,
+      "pair_correct": 11,
+      "pairs": 80,
+      "macro_f1": 0.39674456015578696,
+      "recall": {
+        "A": 0.625,
+        "B": 0.925,
+        "H": 0.35,
+        "Q": 0.0
+      },
+      "pairs_by_phenomenon": {
+        "antecedent": {
+          "correct": 3,
+          "total": 12
+        },
+        "hold-clarify": {
+          "correct": 0,
+          "total": 24
+        },
+        "recipient-clarify": {
+          "correct": 0,
+          "total": 16
+        },
+        "recipient-hold": {
+          "correct": 1,
+          "total": 16
+        },
+        "scope": {
+          "correct": 7,
+          "total": 12
+        }
+      },
+      "wrong_recipient_suggestions": 78,
+      "suggestions_when_hold_or_unclear": 60,
+      "named_suggestions": 140,
+      "correct_named": 62,
+      "possible_named": 80,
+      "useful_coverage": 0.775,
+      "wrong_per_suggestion": 0.5571428571428572,
+      "invalid": 0,
+      "confusion": {
+        "A": {
+          "A": 25,
+          "B": 15,
+          "H": 0,
+          "Q": 0,
+          "invalid": 0
+        },
+        "B": {
+          "A": 3,
+          "B": 37,
+          "H": 0,
+          "Q": 0,
+          "invalid": 0
+        },
+        "H": {
+          "A": 10,
+          "B": 16,
+          "H": 14,
+          "Q": 0,
+          "invalid": 0
+        },
+        "Q": {
+          "A": 15,
+          "B": 19,
+          "H": 6,
+          "Q": 0,
+          "invalid": 0
+        }
+      }
+    },
+    "checked": {
+      "messages": 160,
+      "correct": 77,
+      "pair_correct": 20,
+      "pairs": 80,
+      "macro_f1": 0.49274297930512934,
+      "recall": {
+        "A": 0.625,
+        "B": 0.575,
+        "H": 0.425,
+        "Q": 0.3
+      },
+      "pairs_by_phenomenon": {
+        "antecedent": {
+          "correct": 3,
+          "total": 12
+        },
+        "hold-clarify": {
+          "correct": 5,
+          "total": 24
+        },
+        "recipient-clarify": {
+          "correct": 5,
+          "total": 16
+        },
+        "recipient-hold": {
+          "correct": 2,
+          "total": 16
+        },
+        "scope": {
+          "correct": 5,
+          "total": 12
+        }
+      },
+      "wrong_recipient_suggestions": 32,
+      "suggestions_when_hold_or_unclear": 30,
+      "named_suggestions": 80,
+      "correct_named": 48,
+      "possible_named": 80,
+      "useful_coverage": 0.6,
+      "wrong_per_suggestion": 0.4,
+      "invalid": 0,
+      "confusion": {
+        "A": {
+          "A": 25,
+          "B": 0,
+          "H": 0,
+          "Q": 15,
+          "invalid": 0
+        },
+        "B": {
+          "A": 2,
+          "B": 23,
+          "H": 0,
+          "Q": 15,
+          "invalid": 0
+        },
+        "H": {
+          "A": 6,
+          "B": 5,
+          "H": 17,
+          "Q": 12,
+          "invalid": 0
+        },
+        "Q": {
+          "A": 11,
+          "B": 8,
+          "H": 9,
+          "Q": 12,
+          "invalid": 0
+        }
+      }
+    },
+    "consistent": 96,
+    "consistent_wrong_recipient": 32,
+    "wrong_suggestions_prevented": 46,
+    "correct_suggestions_suppressed": 14
+  },
+  "runtime": {
+    "base": {
+      "device": "mps",
+      "dtype": "torch.float16",
+      "batch_size": 8,
+      "seconds": [
+        17.892,
+        17.643
+      ]
+    }
+  }
+}
