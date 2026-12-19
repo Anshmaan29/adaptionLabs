@@ -1,0 +1,12 @@
+{
+  "seed": 2912,
+  "rows": 1262,
+  "families": 40,
+  "labels": {
+    "A": 320,
+    "B": 320,
+    "H": 308,
+    "Q": 314
+  },
+  "csv_sha256": "9c49dce93b2aba0afcaa8cdafb1d6288fc97700da452881947261b1b683f1528"
+}
