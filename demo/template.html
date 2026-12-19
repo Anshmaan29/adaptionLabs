@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Inspect the Kisko Hinglish delivery benchmark, one conversation pair at a time.">
+<title>Kisko? | Hinglish handoff benchmark</title>
+<style>
+/* Hallmark: one screen built from two delivery slips, with typography and actual predictions as the main material. */
+/* The reader can find the selected recipient, move through pairs, and inspect errors without relying on color. */
+:root {
+ color-scheme:light;
+ --paper:#f7f4e9;--card:#fffcf4;--ink:#20291e;--muted:#565c4b;--line:#b3b7a5;
+ --green:#314e35;--tint:#eaf0e2;--red:#9b3525;--warm:#f8e6d8;--white:#fffdf4;
+ --headline:Georgia,"Times New Roman",serif;--body:system-ui,sans-serif;--mono:ui-monospace,monospace;
+ --small:.875rem;--edge:clamp(1rem,4vw,3.5rem);--ease:cubic-bezier(.22,1,.36,1)
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:1rem/1.55 var(--body)}
+::selection{background:var(--warm);color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+a{color:var(--green);text-underline-offset:3px}
+h1,h2,p,blockquote,dl{margin:0}
+h1,h2{min-width:0;overflow-wrap:break-word;line-height:1.04;font-family:var(--headline)}
+h1{font-size:clamp(2.55rem,7.4vw,5.8rem);letter-spacing:-.041em;font-weight:500;max-width:13ch;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.2vw,2.65rem);font-weight:500;letter-spacing:-.025em}
+.wrap{width:100%;max-width:1390px;margin-inline:auto;padding-inline:var(--edge)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.75rem}
+.brand{font:700 1.55rem/1 var(--headline);text-decoration:none;color:var(--ink)}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--small)}
+.intro{display:grid;gap:2rem;padding-block:clamp(2rem,6vw,5rem);align-items:center}
+.intro p{margin-block:1.25rem;color:var(--muted);max-width:38ch}
+.examples{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--green);display:grid}
+.examples figure{margin:0;padding:clamp(1rem,3vw,1.7rem)}
+.examples figure+figure{border-top:1px dashed var(--line)}
+.examples blockquote{font:clamp(1.32rem,2.4vw,2rem)/1.24 var(--headline)}
+.examples figcaption{font-size:var(--small);margin-top:.75rem;color:var(--green);font-weight:700}
+mark{background:var(--warm);color:var(--red);padding:0 .12em}
+button,select,.primary{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);padding:.54rem .8rem}
+button,.primary{cursor:pointer}
+.primary{display:inline-flex;align-items:center;background:var(--green);color:var(--white);border-color:var(--green);text-decoration:none;font-weight:650}
+button:hover,select:hover{border-color:var(--green)}
+button[aria-pressed="true"],button.active{background:var(--green);color:var(--white);border-color:var(--green)}
+button:active:not(:disabled),.primary:active{box-shadow:inset 0 2px 5px var(--line)}
+button:disabled{background:var(--tint);color:var(--muted);cursor:not-allowed}
+section{scroll-margin-top:1rem;border-top:1px solid var(--line);padding-block:clamp(1.75rem,4vw,3.5rem)}
+.section-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45rem 1.5rem;align-items:end;margin-bottom:1.25rem}
+.section-head p{color:var(--muted);font-size:var(--small)}
+.controls{display:flex;align-items:end;gap:.85rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.control{display:grid;gap:.25rem;font-size:var(--small)}
+.control select{width:100%}
+.buttons{display:flex;flex-wrap:wrap;gap:.45rem}
+.compare{display:grid;gap:1rem}
+.slip{background:var(--card);border:1px solid var(--line);min-width:0}
+.slip-header{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;align-items:center;padding:.9rem 1.25rem;border-bottom:1px dashed var(--line)}
+.slip-header strong{color:var(--green)}
+.chat{padding:1.25rem;display:grid;gap:.75rem}
+.chat span,.eyeless{display:block;color:var(--muted);font-size:var(--small)}
+.reply{font:clamp(1.25rem,2vw,1.65rem)/1.35 var(--headline)}
+.receipt{border-top:1px solid var(--line);padding:1rem 1.25rem;display:grid;gap:.55rem}
+.receipt div{display:flex;justify-content:space-between;align-items:baseline;gap:.7rem}
+dt{color:var(--muted);font-size:var(--small)}
+dt,dd{overflow-wrap:anywhere}
+dd{margin:0;text-align:right;font-weight:650}
+code{font-family:var(--mono);font-size:var(--small);overflow-wrap:anywhere}
+.good{color:var(--green)}.mismatch{color:var(--red)}
+.scores{display:grid;gap:.7rem}
+.score{display:grid;grid-template-columns:minmax(7rem,1fr) minmax(5rem,3fr) 4.5rem;gap:.75rem;align-items:center}
+.track{height:.72rem;border:1px solid var(--line);background:var(--card)}
+.fill{height:100%;background:var(--green)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{color:var(--muted);font-size:var(--small);margin-top:.75rem;max-width:75ch}
+footer{border-top:1px solid var(--line);padding:1.3rem 0 2rem;color:var(--muted);font-size:var(--small)}
+footer .wrap{display:flex;gap:.75rem 2rem;justify-content:space-between;flex-wrap:wrap}
+.change{animation:appear .22s var(--ease)}
+@keyframes appear{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.change{animation:none}}
+@media(min-width:720px){
+ .intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,7rem)}
+ .compare{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:460px){
+ .control{flex:1 1 100%;max-width:100%}
+ .buttons{width:100%}
+ .buttons button{flex:1 1 auto}
+ .score{font-size:var(--small)}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#top">Kisko?</a><nav aria-label="Project"><a href="https://github.com/Anshmaan29/adaptionLabs">Source and methods</a></nav></div></header>
+<main class="wrap" id="top">
+<div class="intro">
+ <div><h1>Who gets the parcel?</h1><p>Move one word in a Hinglish chat. See if the model sends the parcel to the right person.</p><a class="primary" href="#inspect">Inspect the predictions</a></div>
+ <div class="examples" aria-label="Two instructions using the same words">
+  <figure><blockquote lang="hi-Latn">Guard ko <mark>mat</mark> dena, receptionist ko dena.</blockquote><figcaption>Recipient: receptionist</figcaption></figure>
+  <figure><blockquote lang="hi-Latn">Guard ko dena, receptionist ko <mark>mat</mark> dena.</blockquote><figcaption>Recipient: guard</figcaption></figure>
+ </div>
+</div>
+<section id="inspect">
+ <div class="section-head"><h2>Inspect a test pair</h2><p id="model-status">Recorded outputs from the held-out benchmark</p></div>
+ <noscript><p>Turn on JavaScript to inspect predictions. The complete results are in the project repository.</p></noscript>
+ <div id="interactive" hidden>
+  <div class="controls">
+   <label class="control">Model<select id="system"></select></label>
+   <label class="control">Test pair<select id="pair"></select></label>
+   <div class="buttons"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><button id="reverse" type="button" aria-pressed="false">Reverse recipient order</button></div>
+  </div>
+  <div id="compare" class="compare" aria-live="polite"></div>
+ </div>
+</section>
+<section aria-labelledby="results-title">
+ <div class="section-head"><h2 id="results-title">How many pairs passed?</h2><p>Both conversations must be correct.</p></div>
+ <div class="scores" id="scores"></div>
+ <p class="note" id="scope">These fictional conversations test language understanding under controlled changes. Kisko can still agree with itself and be wrong.</p>
+</section>
+</main>
+<footer><div class="wrap"><span>Adaptive Intelligence Challenge</span><a href="https://github.com/Anshmaan29/adaptionLabs/blob/main/evidence/RESULTS.md">Prediction counts and limitations</a></div></footer>
+<script id="evidence" type="application/json">__EVIDENCE__</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("evidence").textContent);
+const names = {base:"Original Qwen", adapted:"Adapted Kisko", character_classifier:"Character n-grams", last_mention:"Last mention"};
+const topics = {scope:"Negation scope", antecedent:"Prior question", "recipient-hold":"Recipient or hold", "recipient-clarify":"Recipient or clarify", "hold-clarify":"Hold or clarify"};
+const system = byId("system"), pair = byId("pair"), reverse = byId("reverse");
+const compare = byId("compare");
+const show = (row, code) => ({A:row.a, B:row.b, H:"Wait", Q:"Ask the customer"})[code] || "Invalid model output";
+const make = (tag, copy, className) => {
+ const el = document.createElement(tag);
+ if (copy !== undefined) el.textContent = copy;
+ if (className) el.className = className;
+ return el;
+};
+function line(label, value, className) {
+ const row = make("div");
+ row.append(make("dt",label), make("dd", value, className));
+ return row;
+}
+function renderPair() {
+ const swapped = reverse.getAttribute("aria-pressed") === "true";
+ const rows = data.models[system.value].filter(r => r.pair === pair.value);
+ compare.replaceChildren();
+ for (const [index, r] of rows.entries()) {
+  const frame = make("article",undefined,"slip change");
+  const heading = make("div",undefined,"slip-header");
+  heading.append(make("strong","Conversation "+(index+1)), make("span","Expected: "+show(r,r.label)));
+  const chat = make("div",undefined,"chat");
+  const question = make("p",undefined);
+  question.append(make("span","Rider"),document.createTextNode(r.rider));
+  const reply = make("blockquote",undefined,"reply");
+  reply.lang = "hi-Latn";
+  reply.append(make("span","Customer"),document.createTextNode(r.customer));
+  chat.append(question,reply);
+  const receipt = make("dl",undefined,"receipt");
+  const raw = swapped ? r.swapped_raw : r.normal_raw;
+  const decoded = swapped ? r.swapped_normalized : r.raw;
+  receipt.append(
+   line("Recipient A", swapped ? r.b : r.a),
+   line("Recipient B", swapped ? r.a : r.b),
+   line("Model output", JSON.stringify(raw)),
+   line("Decoded choice",show(r,decoded), decoded === r.label ? "good" : "mismatch"),
+   line("Checked result",show(r,r.checked), r.checked === r.label ? "good" : "mismatch"),
+   line("Check reason",r.reason)
+  );
+  frame.append(heading,chat,receipt);
+  compare.append(frame);
+ }
+ byId("prev").disabled = pair.selectedIndex === 0;
+ byId("next").disabled = pair.selectedIndex === pair.options.length-1;
+}
+for (const key of ["adapted","base","character_classifier","last_mention"])
+ if (data.models[key]) system.add(new Option(names[key],key));
+const firstModel = data.models[system.value] || [];
+const pairs = new Map(firstModel.map(row => [row.pair,row.phenomenon]));
+for (const [id, topic] of pairs) pair.add(new Option(topics[topic]+" / "+id.replace("core-pairs-","").replace("extended-pairs-","extra "), id));
+byId("interactive").hidden = !firstModel.length;
+if (firstModel.length) renderPair();
+system.addEventListener("change",renderPair);
+pair.addEventListener("change",renderPair);
+for (const [id, delta] of [["prev",-1],["next",1]]) byId(id).addEventListener("click",() => {
+ pair.selectedIndex += delta;
+ renderPair();
+});
+reverse.addEventListener("click",() => {
+ const next = reverse.getAttribute("aria-pressed") !== "true";
+ reverse.setAttribute("aria-pressed",String(next));
+ renderPair();
+});
+for (const key of ["last_mention","character_classifier","base","adapted"]) {
+ const result = data.scores[key]?.raw;
+ if (!result) continue;
+ const score = make("div",undefined,"score");
+ const track = make("div",undefined,"track"), fill = make("div",undefined,"fill");
+ fill.style.width = (100*result.pair_correct/result.pairs)+"%";
+ track.setAttribute("aria-hidden","true");
+ track.append(fill);
+ score.append(make("span",names[key]),track,make("strong",result.pair_correct+"/"+result.pairs,"num"));
+ byId("scores").append(score);
+}
+</script>
+</body>
+</html>

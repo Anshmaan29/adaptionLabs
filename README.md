@@ -9,7 +9,7 @@ The benchmark measures two different behaviors. Changing the instruction should 
 
 ## Try the benchmark
 
-Open [the judge notebook](Kisko.ipynb) next to this README. It displays the stored evaluation and lets you inspect both predictions for any pair. With model files loaded, it can run a new chat. Python 3.11 was used in development.
+Open [the standalone judge view](demo/index.html) in a browser to inspect the recorded pairs. Download the HTML file before opening it from GitHub. For live local inference, open [the judge notebook](Kisko.ipynb) next to this README. It displays the stored evaluation and lets you inspect both predictions for any pair. With model files loaded, it can run a new chat. Python 3.11 was used in development.
 
 ```sh
 python3 check.py
