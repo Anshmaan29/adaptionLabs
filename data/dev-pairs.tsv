@@ -1,0 +1,6 @@
+phenomenon	a	b	left_rider	left_customer	left_label	right_rider	right_customer	right_label
+scope	security officer	housekeeper	Main parcel desk se utha laya.	Sirf security officer ko handover. Housekeeper ko mana karo.	A	Main parcel desk se utha laya.	Sirf housekeeper ko handover. Security officer ko mana karo.	B
+antecedent	site coordinator	mail sorter	Site coordinator aa gaye hain lene. De doon?	Haan whatever you just said, wahi karo.	A	Mail sorter aa gaye hain lene. De doon?	Haan whatever you just said, wahi karo.	B
+recipient-hold	gate agent	lobby keeper	Need updated handoff.	Gate agent ko directly pakda do.	A	Need updated handoff.	Package hold, main saamne aake loon tabhi dena.	H
+recipient-clarify	parking helper	union secretary	Collect karne kaun aayega?	Union secretary will collect. Give it when they reach you.	B	Collect karne kaun aayega?	If union secretary is on call then only; otherwise check with me.	Q
+hold-clarify	security deputy	site clerk	Can site clerk take it?	No one can take it before I get there.	H	Can site clerk take it?	Site clerk cannot take it.	Q

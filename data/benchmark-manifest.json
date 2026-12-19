@@ -1,0 +1,15 @@
+{
+  "rows": 160,
+  "pairs": 80,
+  "labels": {
+    "B": 40,
+    "A": 40,
+    "H": 40,
+    "Q": 40
+  },
+  "sha256": {
+    "core-pairs.tsv": "36abadda0e2e73713f3c10f4c45dcda1b0e93cbee9f8c2e1f877037894511262",
+    "extended-pairs.tsv": "5613bc0208c44d5aa6ded1c0121f9a3b6af44ec1d2a26826a89aa64187da83af",
+    "dev-pairs.tsv": "ff95eb1b35e0e4a7e2adfc0c7f4a069ee3650f9ce10f6c805cdc0438af8ca40e"
+  }
+}

@@ -1,0 +1,41 @@
+phenomenon	a	b	left_rider	left_customer	left_label	right_rider	right_customer	right_label
+scope	counter operator	parking guard	Parcel handed over nahi hua.	Counter operator le sakte hain, parking guard nahi.	A	Parcel handed over nahi hua.	Parking guard le sakte hain, counter operator nahi.	B
+scope	gate supervisor	booking clerk	Kisko bolo receipt dene?	Gate supervisor receive na karein, booking clerk receive karenge.	B	Kisko bolo receipt dene?	Gate supervisor receive karenge, booking clerk receive na karein.	A
+scope	property caretaker	gate host	Parcel abhi mere paas hai.	Property caretaker ke liye yes, gate host ke liye no.	A	Parcel abhi mere paas hai.	Property caretaker ke liye no, gate host ke liye yes.	B
+scope	club clerk	campus guard	Confirm kar do kaun authorized hai.	Na club clerk, haan campus guard.	B	Confirm kar do kaun authorized hai.	Haan club clerk, na campus guard.	A
+scope	front desk assistant	service coordinator	Dono ko aap jaante hain?	Front desk assistant ko zaroor de dijiye, service coordinator ko nahi.	A	Dono ko aap jaante hain?	Service coordinator ko zaroor de dijiye, front desk assistant ko nahi.	B
+scope	gate marshal	block attendant	Dono ne offer kiya hai.	Gate marshal ko mana karo aur block attendant ko parcel do.	B	Dono ne offer kiya hai.	Block attendant ko mana karo aur gate marshal ko parcel do.	A
+antecedent	porter	reception deputy	Porter left mein hai aur reception deputy right mein. Left wale ko doon?	Haan left wale ko hi.	A	Reception deputy left mein hai aur porter right mein. Left wale ko doon?	Haan left wale ko hi.	B
+antecedent	lobby clerk	ward assistant	Maine pickup ke liye lobby clerk ko call kiya. Sahi banda?	Correct, hand it to whoever you called.	A	Maine pickup ke liye ward assistant ko call kiya. Sahi banda?	Correct, hand it to whoever you called.	B
+antecedent	store attendant	service guard	Store attendant ke paas akela parcel le jaa raha hoon. De ke aaun?	Nahi. Remaining option ko pakda dena.	B	Service guard ke paas akela parcel le jaa raha hoon. De ke aaun?	Nahi. Remaining option ko pakda dena.	A
+antecedent	dispatch clerk	block guard	Dispatch clerk ne hand raise kiya. Usko doon?	Yes, give it to the one who raised their hand.	A	Block guard ne hand raise kiya. Usko doon?	Yes, give it to the one who raised their hand.	B
+antecedent	tower receptionist	gate operator	Tower receptionist ya gate operator?	Neeche jo doosra option likha hai woh.	B	Gate operator ya tower receptionist?	Neeche jo doosra option likha hai woh.	A
+antecedent	floor steward	route supervisor	Main floor steward ko naam se bulaun handoff ke liye?	Yes, please hand it to that person.	A	Main route supervisor ko naam se bulaun handoff ke liye?	Yes, please hand it to that person.	B
+recipient-hold	door attendant	staff dispatcher	Donon log sign karne ready hain.	Door attendant se sign le kar unko de do.	A	Donon log sign karne ready hain.	Koi sign mat lena, return process tak hold karo.	H
+recipient-hold	hall steward	front desk clerk	Front desk clerk ke pass receipt book hai.	Unhi ko parcel dena.	B	Front desk clerk ke pass receipt book hai.	Receipt ho ya na ho, abhi parcel dena band rakho.	H
+recipient-hold	porter	society officer	Kisko bulaun?	Porter mera parcel le lenge, bula do.	A	Kisko bulaun?	Porter ko bhi abhi mat bulao. Main khud aake le jaunga.	H
+recipient-hold	reception volunteer	security marshal	Security marshal pickup ke liye ready hai.	Unko abhi pakda dijiye.	B	Security marshal pickup ke liye ready hai.	Aap apne paas rakhiye, pickup freeze hai.	H
+recipient-hold	building concierge	lobby volunteer	Drop closure kar dun?	Haan, building concierge se receive kara do.	A	Drop closure kar dun?	Abhi pending rakho, parcel kisi ko mat dena.	H
+recipient-hold	tower guard	campus steward	Abhi parcel handover kar sakta hoon?	Haan campus steward ko de sakte ho.	B	Abhi parcel handover kar sakta hoon?	Parcel apne bag mein rakho aur meri permission ka wait.	H
+recipient-hold	help desk worker	service guard	Building ke andar hoon.	Help desk worker ko packet pakda do.	A	Building ke andar hoon.	Packet chhodna nahi, main aake aapse loonga.	H
+recipient-hold	block coordinator	lobby manager	Calling for delivery.	Lobby manager is ready. Give it to them.	B	Calling for delivery.	Delivery ko pause karo, I need to check something first.	H
+recipient-clarify	desk assistant	campus guard	Which person should I mark?	Mark desk assistant and hand over to them.	A	Which person should I mark?	Campus guard ko exclude karo, bas.	Q
+recipient-clarify	gate steward	security clerk	Yahan dono hain.	Yes, security clerk ko dena please.	B	Yahan dono hain.	Agar security clerk afternoon shift mein hain toh de dena.	Q
+recipient-clarify	night porter	reception deputy	Handover mein naam pooch rahe hain.	Night porter ka naam de do. Unko packet do.	A	Handover mein naam pooch rahe hain.	Woh last order wala naam de do.	Q
+recipient-clarify	duty supervisor	visitor desk attendant	Visitor desk attendant le lenge?	Confirmed. Unko handover karo.	B	Visitor desk attendant le lenge?	Woh keh rahe hain le lenge. Main sure nahi.	Q
+recipient-clarify	facilities coordinator	gate volunteer	Inside gate aa gaya main.	Facilities coordinator ne meri taraf se permission li hai. Unko dijiye.	A	Inside gate aa gaya main.	Facilities coordinator permission maang rahe the.	Q
+recipient-clarify	evening caretaker	delivery clerk	Kaun hai final person?	Delivery clerk hi final hai, unko pakda do.	B	Kaun hai final person?	Jisne ping kiya, woh final hai.	Q
+recipient-clarify	parking clerk	tower caretaker	Can I hand over to one of these two?	Parking clerk confirmed hain. Dijiye.	A	Can I hand over to one of these two?	Parking clerk agar blue tag pehne hain toh.	Q
+recipient-clarify	pantry assistant	lift attendant	Dono gate pe hain. Expected person?	Lift attendant aapka wait kar rahe hain, unko parcel de dijiye.	B	Dono gate pe hain.	Wahi jo blue shirt mein hain.	Q
+hold-clarify	lobby technician	front desk runner	Do you want me to hand it off now?	Handover abhi band karo. Wait for my next call.	H	Do you want me to hand it off now?	Maybe front desk runner, main unse confirm karungi.	Q
+hold-clarify	mailroom helper	compound caretaker	Yahin hoon. Ab kisko?	Kisi ko nahi. Mere haath mein dena jab main aau.	H	Yahin hoon. Ab kisko?	Compound caretaker ko nahi.	Q
+hold-clarify	office porter	gate volunteer	Porter aapka box le sakte hain.	No one should take it yet. I'll come down.	H	Porter aapka box le sakte hain.	Not the porter. Baaki main sure nahi hoon.	Q
+hold-clarify	main guard	store lead	Store lead ya main guard?	Both are off limits. Bring it back later.	H	Store lead ya main guard?	One is off limits but I forgot which one.	Q
+hold-clarify	floor manager	reception coordinator	Kaun available hona chahiye?	Koi receive nahi kare. Customer handoff hold pe hai.	H	Kaun available hona chahiye?	Jo office khol raha tha use de dena.	Q
+hold-clarify	campus host	block watchman	Aapne ek alternate bola tha. Confirm?	Purane alternate bhi hata do. Mere aane tak parcel roko.	H	Aapne ek alternate bola tha. Confirm?	Haan, maine alternate bola tha. Uska naam kya tha?	Q
+hold-clarify	building steward	service desk agent	Sign karna zaroori hai, kisse milein?	Abhi parcel mat dena. Aaj ka handoff cancel hai.	H	Sign karna zaroori hai, kisse milein?	Agar sign karne wala duty pe aa gaya hai toh usko de do.	Q
+hold-clarify	stairwell attendant	society helper	Received ka status laga du?	No, keep it with you and don't mark delivered.	H	Received ka status laga du?	No, pehle dekh lo kisne bola deliver karne ko.	Q
+hold-clarify	shift coordinator	night supervisor	Night supervisor parcel lena chahte hain.	Ruk jao. Main kisiko nahi de raha abhi, handoff hold.	H	Night supervisor parcel lena chahte hain.	Woh bol rahe hain, mera message toh nahi tha.	Q
+hold-clarify	assistant manager	main desk	Sir yahan do log hain.	Abhi parcel un dono mein se kisi ko bhi mat dena.	H	Sir yahan do log hain.	Abhi assistant manager ko mat dena.	Q
+hold-clarify	gate clerk	lobby security	Main kis se milun?	Kisi se mat milo. Please wait for me at the entrance.	H	Main kis se milun?	Jo mera cousin bhej raha hai, wohi lega.	Q
+hold-clarify	maintenance worker	mail attendant	Kaun leke jaa raha package?	Koi nahi. Keep it in your bag till this evening.	H	Kaun leke jaa raha package?	Dono bol rahe hain unka naam hai. Main abhi verify nahi kar paungi.	Q
