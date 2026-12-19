@@ -5,7 +5,7 @@ from pathlib import Path
 here = Path(__file__).parent
 scores = json.loads((here / "scores.json").read_text())
 labels = {"last_mention": "Last mention", "character_classifier": "Character n-grams",
-          "base": "Original Qwen", "adapted": "Adapted model"}
+          "base": "Original Qwen", "adapted": scores.get("training", {}).get("label", "Adapted model")}
 lines = [
     "# Kisko Pairs evaluation", "",
     "Each pair earns a point when both conversations match the expected decision. "
@@ -37,6 +37,8 @@ if "adapted_vs_base" in scores:
                   f"The adaptation fixed {x['pairs_fixed']} pairs and broke {x['pairs_broken']}."])
 else:
     lines.extend(["", "The adapted checkpoint has not been scored. These results establish the comparison baselines."])
+if scores.get("training", {}).get("source") == "local_peft":
+    lines.extend(["", "The local control uses PEFT and the original Kisko rows. AutoScientist did not produce this checkpoint."])
 lines.extend(["", "Saved predictions and full slice counts accompany this report. "
               "These are tests of fictional conversations. Real delivery outcomes were outside the evaluation.", ""])
 (here / "RESULTS.md").write_text("\n".join(lines))

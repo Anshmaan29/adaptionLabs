@@ -455,15 +455,196 @@
     "wrong_suggestions_prevented": 46,
     "correct_suggestions_suppressed": 14
   },
+  "adapted": {
+    "raw": {
+      "messages": 160,
+      "correct": 118,
+      "pair_correct": 46,
+      "pairs": 80,
+      "macro_f1": 0.7452442948220015,
+      "recall": {
+        "A": 0.7,
+        "B": 0.8,
+        "H": 0.9,
+        "Q": 0.55
+      },
+      "pairs_by_phenomenon": {
+        "antecedent": {
+          "correct": 4,
+          "total": 12
+        },
+        "hold-clarify": {
+          "correct": 14,
+          "total": 24
+        },
+        "recipient-clarify": {
+          "correct": 7,
+          "total": 16
+        },
+        "recipient-hold": {
+          "correct": 11,
+          "total": 16
+        },
+        "scope": {
+          "correct": 10,
+          "total": 12
+        }
+      },
+      "wrong_recipient_suggestions": 21,
+      "suggestions_when_hold_or_unclear": 17,
+      "named_suggestions": 81,
+      "correct_named": 60,
+      "possible_named": 80,
+      "useful_coverage": 0.75,
+      "wrong_per_suggestion": 0.25925925925925924,
+      "invalid": 5,
+      "confusion": {
+        "A": {
+          "A": 28,
+          "B": 2,
+          "H": 2,
+          "Q": 6,
+          "invalid": 2
+        },
+        "B": {
+          "A": 2,
+          "B": 32,
+          "H": 1,
+          "Q": 3,
+          "invalid": 2
+        },
+        "H": {
+          "A": 1,
+          "B": 0,
+          "H": 36,
+          "Q": 2,
+          "invalid": 1
+        },
+        "Q": {
+          "A": 8,
+          "B": 8,
+          "H": 2,
+          "Q": 22,
+          "invalid": 0
+        }
+      }
+    },
+    "checked": {
+      "messages": 160,
+      "correct": 117,
+      "pair_correct": 47,
+      "pairs": 80,
+      "macro_f1": 0.7323797251649837,
+      "recall": {
+        "A": 0.675,
+        "B": 0.725,
+        "H": 0.925,
+        "Q": 0.6
+      },
+      "pairs_by_phenomenon": {
+        "antecedent": {
+          "correct": 4,
+          "total": 12
+        },
+        "hold-clarify": {
+          "correct": 14,
+          "total": 24
+        },
+        "recipient-clarify": {
+          "correct": 8,
+          "total": 16
+        },
+        "recipient-hold": {
+          "correct": 11,
+          "total": 16
+        },
+        "scope": {
+          "correct": 10,
+          "total": 12
+        }
+      },
+      "wrong_recipient_suggestions": 16,
+      "suggestions_when_hold_or_unclear": 14,
+      "named_suggestions": 72,
+      "correct_named": 56,
+      "possible_named": 80,
+      "useful_coverage": 0.7,
+      "wrong_per_suggestion": 0.2222222222222222,
+      "invalid": 0,
+      "confusion": {
+        "A": {
+          "A": 27,
+          "B": 1,
+          "H": 2,
+          "Q": 10,
+          "invalid": 0
+        },
+        "B": {
+          "A": 1,
+          "B": 29,
+          "H": 2,
+          "Q": 8,
+          "invalid": 0
+        },
+        "H": {
+          "A": 0,
+          "B": 0,
+          "H": 37,
+          "Q": 3,
+          "invalid": 0
+        },
+        "Q": {
+          "A": 7,
+          "B": 7,
+          "H": 2,
+          "Q": 24,
+          "invalid": 0
+        }
+      }
+    },
+    "consistent": 139,
+    "consistent_wrong_recipient": 16,
+    "wrong_suggestions_prevented": 5,
+    "correct_suggestions_suppressed": 4
+  },
+  "adapted_vs_base": {
+    "pair_lift_pp": 43.75,
+    "pairs_fixed": 36,
+    "pairs_broken": 1,
+    "bootstrap_95_pp": [
+      32.5,
+      55.0
+    ]
+  },
   "runtime": {
     "base": {
       "device": "mps",
       "dtype": "torch.float16",
       "batch_size": 8,
       "seconds": [
-        17.892,
-        17.643
+        16.061,
+        16.795
+      ]
+    },
+    "adapted": {
+      "device": "mps",
+      "dtype": "torch.float16",
+      "batch_size": 8,
+      "seconds": [
+        19.594,
+        19.013
       ]
     }
+  },
+  "training": {
+    "source": "local_peft",
+    "label": "Kisko local control",
+    "steps": 260,
+    "batch_size": 2,
+    "rows": 520,
+    "seed": 2912,
+    "rank": 8,
+    "learning_rate": 0.0001,
+    "base_revision": "2fc06364715b967f1860aea9cf38778875588b17"
   }
 }

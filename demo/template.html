@@ -123,7 +123,10 @@ footer .wrap{display:flex;gap:.75rem 2rem;justify-content:space-between;flex-wra
 "use strict";
 const byId = id => document.getElementById(id);
 const data = JSON.parse(byId("evidence").textContent);
-const names = {base:"Original Qwen", adapted:"Adapted Kisko", character_classifier:"Character n-grams", last_mention:"Last mention"};
+const names = {base:"Original Qwen", adapted:data.scores.training?.label || "Adapted Kisko", character_classifier:"Character n-grams", last_mention:"Last mention"};
+if (data.scores.training?.source === "local_peft") {
+ byId("model-status").textContent = "Recorded outputs from the original model and local PEFT control";
+}
 const topics = {scope:"Negation scope", antecedent:"Prior question", "recipient-hold":"Recipient or hold", "recipient-clarify":"Recipient or clarify", "hold-clarify":"Hold or clarify"};
 const system = byId("system"), pair = byId("pair"), reverse = byId("reverse");
 const compare = byId("compare");

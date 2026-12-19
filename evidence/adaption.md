@@ -12,7 +12,7 @@ The question requested counts by completion and phenomenon. In the negation slic
 
 ## AutoScientist
 
-See the outcome and evaluation records when a downloadable run completes.
+The last authenticated dashboard showed Adaptive Data still processing and Train disabled. The local control in the measured results used PEFT on the original Kisko corpus. Its weights were produced on the Mac.
 
 ## Independent audit
 

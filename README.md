@@ -7,6 +7,12 @@ Kisko is a research prototype for interpreting short Hinglish parcel handoff ins
 
 The benchmark measures two different behaviors. Changing the instruction should change the decision. Changing the order of the names on screen should preserve the decision.
 
+## Measured improvement
+
+The local PEFT control got **46 of 80** held-out pairs right in one pass. The original Qwen model got **11 of 80**, a difference of **43.75 percentage points**. Both halves of a pair must be correct. The local control made 21 wrong named suggestions, down from 78 for the original, and retained 60 of 80 clear named recipients. The original identified 62 of 80. The recipient order check reduced wrong named suggestions from 21 to 16 and useful coverage from 60 to 56 on the local control.
+
+The corpus was imported into Adaption and audited with Blueprint and Visualize. The weights behind the measured result were trained locally with PEFT on the original synthetic rows. The AutoScientist run was not verified. The [local adapter release](https://github.com/Anshmaan29/adaptionLabs/releases/tag/kisko-local-v1) pins the original base and includes SHA-256 checksums.
+
 ## Try the benchmark
 
 Open [the standalone judge view](demo/index.html) in a browser to inspect the recorded pairs. Download the HTML file before opening it from GitHub. For live local inference, open [the judge notebook](Kisko.ipynb) next to this README. It displays the stored evaluation and lets you inspect both predictions for any pair. With model files loaded, it can run a new chat. Python 3.11 was used in development.
@@ -19,6 +25,8 @@ python3 evaluate.py --pairs data/core-pairs.tsv data/extended-pairs.tsv --base /
 ```
 
 Pass `--candidate /path/to/merged` if evaluating a full checkpoint. Use `--output` to preserve the checked-in results. The original checkpoint was [Qwen3.5‑0.8B at revision 2fc0636](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17). It contains a vision backbone, but Kisko uses text only.
+
+Train the local control with `python3 train_local.py /path/to/base /new/adapter --steps 260 --batch-size 2`. Export full weights with `python3 export_model.py /path/to/base /path/to/adapter /new/model`.
 
 ## Data and reproducibility
 
