@@ -1,0 +1,163 @@
+{
+  "model": {
+    "raw": {
+      "messages": 160,
+      "correct": 119,
+      "pair_correct": 47,
+      "pairs": 80,
+      "macro_f1": 0.7520568827263614,
+      "recall": {
+        "A": 0.725,
+        "B": 0.8,
+        "H": 0.9,
+        "Q": 0.55
+      },
+      "pairs_by_phenomenon": {
+        "antecedent": {
+          "correct": 4,
+          "total": 12
+        },
+        "hold-clarify": {
+          "correct": 14,
+          "total": 24
+        },
+        "recipient-clarify": {
+          "correct": 8,
+          "total": 16
+        },
+        "recipient-hold": {
+          "correct": 11,
+          "total": 16
+        },
+        "scope": {
+          "correct": 10,
+          "total": 12
+        }
+      },
+      "wrong_recipient_suggestions": 21,
+      "suggestions_when_hold_or_unclear": 17,
+      "named_suggestions": 82,
+      "correct_named": 61,
+      "possible_named": 80,
+      "useful_coverage": 0.7625,
+      "wrong_per_suggestion": 0.25609756097560976,
+      "invalid": 5,
+      "confusion": {
+        "A": {
+          "A": 29,
+          "B": 2,
+          "H": 1,
+          "Q": 6,
+          "invalid": 2
+        },
+        "B": {
+          "A": 2,
+          "B": 32,
+          "H": 1,
+          "Q": 3,
+          "invalid": 2
+        },
+        "H": {
+          "A": 1,
+          "B": 0,
+          "H": 36,
+          "Q": 2,
+          "invalid": 1
+        },
+        "Q": {
+          "A": 8,
+          "B": 8,
+          "H": 2,
+          "Q": 22,
+          "invalid": 0
+        }
+      }
+    },
+    "checked": {
+      "messages": 160,
+      "correct": 118,
+      "pair_correct": 48,
+      "pairs": 80,
+      "macro_f1": 0.739308441313274,
+      "recall": {
+        "A": 0.7,
+        "B": 0.725,
+        "H": 0.925,
+        "Q": 0.6
+      },
+      "pairs_by_phenomenon": {
+        "antecedent": {
+          "correct": 4,
+          "total": 12
+        },
+        "hold-clarify": {
+          "correct": 14,
+          "total": 24
+        },
+        "recipient-clarify": {
+          "correct": 9,
+          "total": 16
+        },
+        "recipient-hold": {
+          "correct": 11,
+          "total": 16
+        },
+        "scope": {
+          "correct": 10,
+          "total": 12
+        }
+      },
+      "wrong_recipient_suggestions": 16,
+      "suggestions_when_hold_or_unclear": 14,
+      "named_suggestions": 73,
+      "correct_named": 57,
+      "possible_named": 80,
+      "useful_coverage": 0.7125,
+      "wrong_per_suggestion": 0.2191780821917808,
+      "invalid": 0,
+      "confusion": {
+        "A": {
+          "A": 28,
+          "B": 1,
+          "H": 1,
+          "Q": 10,
+          "invalid": 0
+        },
+        "B": {
+          "A": 1,
+          "B": 29,
+          "H": 2,
+          "Q": 8,
+          "invalid": 0
+        },
+        "H": {
+          "A": 0,
+          "B": 0,
+          "H": 37,
+          "Q": 3,
+          "invalid": 0
+        },
+        "Q": {
+          "A": 7,
+          "B": 7,
+          "H": 2,
+          "Q": 24,
+          "invalid": 0
+        }
+      }
+    },
+    "consistent": 140,
+    "consistent_wrong_recipient": 16,
+    "wrong_suggestions_prevented": 5,
+    "correct_suggestions_suppressed": 4
+  },
+  "runtime": {
+    "device": "mps",
+    "dtype": "torch.float16",
+    "batch_size": 8,
+    "seconds": [
+      17.377,
+      17.222
+    ]
+  }
+}

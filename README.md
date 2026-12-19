@@ -11,6 +11,8 @@ The benchmark measures two different behaviors. Changing the instruction should 
 
 The local PEFT control got **46 of 80** held-out pairs right in one pass. The original Qwen model got **11 of 80**, a difference of **43.75 percentage points**. Both halves of a pair must be correct. The local control made 21 wrong named suggestions, down from 78 for the original, and retained 60 of 80 clear named recipients. The original identified 62 of 80. The recipient order check reduced wrong named suggestions from 21 to 16 and useful coverage from 60 to 56 on the local control.
 
+The complete merged checkpoint was reloaded independently and scored **47 of 80** pairs. Its raw and reversed outputs matched the adapter on 159 of 160 conversations. See the [merged evaluation](evidence/merged-scores.json).
+
 The corpus was imported into Adaption and audited with Blueprint and Visualize. The weights behind the measured result were trained locally with PEFT on the original synthetic rows. The AutoScientist run was not verified. The [local adapter release](https://github.com/Anshmaan29/adaptionLabs/releases/tag/kisko-local-v1) pins the original base and includes SHA-256 checksums.
 
 ## Try the benchmark
